@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мокап YouTube видео</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'youtube-red': '#FF0000',
+                        'youtube-dark': '#0f0f0f',
+                        'youtube-gray': '#aaaaaa',
+                        'youtube-light-gray': '#272727',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .video-title-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+        .video-title-input:focus {
+            border-bottom: 2px solid #FF0000;
+        }
+        .stats-input {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 2px 4px;
+            width: 80px;
+            margin-right: 0.25rem;
+        }
+        .stats-input:focus {
+            border: 1px solid #FF0000;
+        }
+        #subscriberCount {
+            width: 150px;
+        }
+        /* New style to reduce space between view count and 'просмотров' */
+        .view-count-container {
+            display: flex;
+            align-items: center;
+        }
+        .view-count-container span {
+            margin-left: 0.1rem;
+        }
+    </style>
+</head>
+<body class="bg-youtube-dark text-white">
+    <div class="max-w-6xl mx-auto p-4">
+
+        <!-- Видеоконтейнер -->
+        <div class="relative mb-4 bg-black rounded-lg overflow-hidden">
+            <div class="aspect-w-16 aspect-h-9 flex items-center justify-center">
+                <div class="w-full h-0 pb-[56.25%] relative">
+                    <div class="absolute inset-0 flex items-center justify-center bg-gray-800">
+                        <i class="fas fa-play-circle text-6xl text-youtube-red"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Заголовок видео -->
+        <div class="mb-4">
+            <input type="text" id="videoTitle" class="video-title-input text-2xl font-bold mb-2" value="Как создать идеальный мокап YouTube видео">
+        </div>
+
+        <!-- Статистика видео -->
+        <div class="flex items-center text-sm text-youtube-gray mb-4">
+            <span>Опубликовано</span>
+            <span id="publishDate" class="mx-1 whitespace-nowrap">15 авг 2023 г.</span>
+            <div class="view-count-container">
+                <input type="text" id="viewCount" class="stats-input text-left" value="125000">
+                <span>просмотров</span>
+            </div>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="flex items-center justify-between py-3 border-b border-youtube-light-gray">
+            <div class="flex space-x-4">
+                <button class="flex items-center space-x-1 text-sm bg-youtube-red hover:bg-red-700 px-4 py-2 rounded-full">
+                    <i class="fas fa-thumbs-up"></i>
+                    <input type="text" id="likeCount" class="stats-input text-white w-16 text-center" value="5400">
+                </button>
+                <button class="flex items-center space-x-1 text-sm border border-youtube-gray hover:bg-youtube-light-gray px-4 py-2 rounded-full">
+                    <i class="fas fa-share"></i>
+                    <span>Поделиться</span>
+                </button>
+                <button class="flex items-center space-x-1 text-sm border border-youtube-gray hover:bg-youtube-light-gray px-4 py-2 rounded-full">
+                    <i class="fas fa-save"></i>
+                    <span>Сохранить</span>
+                </button>
+            </div>
+            <div class="flex space-x-2">
+                <button class="text-sm hover:text-youtube-red">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Информация о канале -->
+        <div class="flex items-center justify-between py-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                    <i class="fas fa-user text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold">
+                        <input type="text" id="channelName" class="bg-transparent border-none outline-none" value="Креативные Видео">
+                    </div>
+                    <div class="text-sm text-youtube-gray">
+                        <input type="text" id="subscriberCount" class="bg-transparent border-none outline-none text-youtube-gray" value="1.2M подписчиков">
+                    </div>
+                </div>
+                <button class="ml-4 bg-white text-black hover:bg-gray-200 font-medium py-1 px-4 rounded-full text-sm">
+                    Подписаться
+                </button>
+            </div>
+        </div>
+
+        <!-- Описание -->
+        <div class="bg-youtube-light-gray rounded-lg p-4 mb-6">
+            <div class="font-semibold mb-2">Описание</div>
+            <p class="text-sm">
+                В этом видео вы узнаете, как создать идеальный мокап YouTube видео с возможностью редактирования всех элементов. 
+                Подписывайтесь на канал для получения дополнительных уроков по дизайну и веб-разработке!
+            </p>
+            <div class="mt-2 text-sm text-youtube-gray">
+                Показать больше <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Функция для форматирования даты
+        function formatDate(date) {
+            const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+            const day = date.getDate();
+            const month = months[date.getMonth()];
+            const year = date.getFullYear();
+            return `${day} ${month} ${year} г.`;
+        }
+
+        // Функция для обновления отображения лайков
+        function updateLikeDisplay() {
+            const likeInput = document.getElementById('likeCount');
+            const likeValue = parseInt(likeInput.value) || 0;
+            
+            // Форматируем число с разделителями
+            likeInput.value = likeValue.toLocaleString();
+        }
+
+        // Функция для обновления отображения просмотров
+        function updateViewDisplay() {
+            const viewInput = document.getElementById('viewCount');
+            const viewValue = parseInt(viewInput.value) || 0;
+            
+            // Форматируем число с разделителями
+            viewInput.value = viewValue.toLocaleString();
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Устанавливаем текущую дату
+            const now = new Date();
+            document.getElementById('publishDate').textContent = formatDate(now);
+            
+            updateLikeDisplay();
+            updateViewDisplay();
+            
+            // Добавляем обработчики событий
+            document.getElementById('likeCount').addEventListener('input', updateLikeDisplay);
+            document.getElementById('viewCount').addEventListener('input', updateViewDisplay);
+            
+            // Prevent form submission on Enter in channel fields
+            document.getElementById('channelName').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                }
+            });
+            
+            document.getElementById('subscriberCount').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
